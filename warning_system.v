@@ -22,10 +22,10 @@ module warning_system (
 localparam CRITICAL_ALT = 16'd200;
 
 always @(posedge clk_i or negedge rst_ni) begin
-    if(~rst_ni)
+    if(~rst_ni) begin
         //la reset alarma este dezactivata
         gear_warning_o <= 1'b0;
-    else 
+    end else begin
         //parcurgem conditiile doar daca datele de la senzorii de zbor sunt valide
         if (flight_data_valid_i) begin
             //cond de risc, altitudine mica + viteza mica + trenul nu esre coborat
@@ -35,8 +35,11 @@ always @(posedge clk_i or negedge rst_ni) begin
                     gear_warning_o <= 1'b0; //alarma dezactivata (mute este activ)
                 else
                     gear_warning_o <= 1'b1; //alarma activa pt siguranta
+            end else begin 
+                gear_warning_o <= 1'b0; //daca trenul este coborat sau parametrii revin la normal oprim alarma
             end
-        end else gear_warning_o <= 1'b0; //daca trenul este coborat sau parametrii revin la normal oprim alarma
+        end 
+    end
 end
 
 endmodule
