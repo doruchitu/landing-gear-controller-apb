@@ -16,7 +16,6 @@ localparam MOVE_TIMEOUT_RESET   = 16'h00C8; //200 in zecimal, timp maxim default
 localparam ALT_THR_RESET        = 16'h03E8; //1000 in zecimal, altitudine default de avertizare (1000 feet)
 localparam SPEED_THR_RESET      = 16'h00A0; //160 in zecimal, viteza implicita de avertizare (160 noduri, aprox 296 km/h)
 localparam STATUS_RESET         = 16'h0000; //stare initiala (stare EXTINS, fara alarme active)
-localparam GEAR_CYCLES_RESET    = 16'h0000; //contorul de cicluri porneste de la 0
 
 //codificarea starilor FSM
 localparam ST_EXTENDED      = 3'd0; //000 = EXTINS
