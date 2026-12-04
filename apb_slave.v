@@ -28,7 +28,6 @@ module apb_slave (
 
     //intrari de la FSM
     input [15:0] status_reg_i, //adresa 0x4 - starea actuala a FSM
-    input [15:0] gear_cycles_reg_i //adresa 0x5 - nr total de cicluri complete
 );
 
 `include "landing_gear_params.vh" 
@@ -53,10 +52,10 @@ wire ongoing_apb_transaction = psel_i ;
 wire is_write = ongoing_apb_transaction & pwrite_i;
 
 //cond de erroare - accesraea unei adrese care nu exista
-wire err_invalid_addr = (paddr_i > GEAR_CYCLES_ADDR);
+wire err_invalid_addr = (paddr_i > STATUS_ADDR);
 
 //cond de erroare - scriere intr-un reg de tip RO
-wire err_write_to_ro = is_write & ((paddr_i == STATUS_ADDR) | (paddr_i == GEAR_CYCLES_ADDR));
+wire err_write_to_ro = is_write & ((paddr_i == STATUS_ADDR));
 
 //cond de erroare - incearca reconfigurarea in timp ce avionul este in aer
 wire err_write_in_air = is_write & ~on_ground_i;
@@ -84,7 +83,6 @@ always @(posedge clk_i or negedge rst_ni) begin
     else begin
         //auto-reset, acesti biti raman pe 1 doar un ciclu de ceas dupa scriere
         if (ctl_reg_o[14]) ctl_reg_o[14] <= 1'b0; // bit 14: clear_fault
-        if (ctl_reg_o[11]) ctl_reg_o[11] <= 1'b0; // bit 11: clear_cycles
 
         //scriere noua prin APB
         if (valid_write && (paddr_i == CTL_ADDR))
@@ -129,7 +127,6 @@ always @(posedge clk_i or negedge rst_ni) begin
             ALT_THR_ADDR: prdata_o = alt_thr_reg_o;
             SPEED_THR_ADDR: prdata_o = speed_thr_reg_o;
             STATUS_ADDR: prdata_o = status_reg_i;
-            GEAR_CYCLES_ADDR: prdata_o = gear_cycles_reg_i;
             default: prdata_o = 16'h0000; //adresa invalida si return 0
         endcase
     end

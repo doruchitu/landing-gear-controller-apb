@@ -24,7 +24,6 @@ module landing_gear_fsm (
 
     //iesiri catre reg RO din APB 
     output reg [15:0] status_reg_o,     //reg status (stare FSM, eroare)
-    output reg [15:0] gear_cycles_reg_o //contro pt nr de cicluri complete
 );
 
 `include "landing_gear_params.vh"

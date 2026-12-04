@@ -9,7 +9,6 @@ localparam MOVE_TIMEOUT_ADDR    = 4'h1; //prag maxim de timp pentru manevra
 localparam ALT_THR_ADDR         = 4'h2; //prag de altitudine pt activare alarma
 localparam SPEED_THR_ADDR       = 4'h3; //prag de viteza pt activare alarma
 localparam STATUS_ADDR          = 4'h4; //reg de stare (stare FSM, alarma, erori)
-localparam GEAR_CYCLES_ADDR     = 4'h5; //contor pt nr total de cicluri complete
 
 //val implicite pt reset
 localparam CTL_RESET            = 16'h0000; //sistemul porneste dezactivat (enable = 0), avion la sol

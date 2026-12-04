@@ -41,7 +41,6 @@ wire [15:0] move_timeout_reg_w; //prag de timeout configurat
 wire [15:0] alt_thr_reg_w;      //prag de altitudine configurat
 wire [15:0] speed_thr_reg_w;    //prag de viteza configurat
 wire [15:0] status_reg_w;       //stare si erori
-wire [15:0] gear_cycles_reg_w;  //contor cicluri complete
 wire        warning_active_w;   //starea alarma
 wire [2:0]  fsm_state_w;        //starea curenta a FSM
 
