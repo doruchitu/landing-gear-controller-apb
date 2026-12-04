@@ -1,0 +1,11 @@
+# Fisiere temporare ModelSim / QuestaSim
+work/
+transcript
+*.wlf
+*.vstf
+*.log
+*.ini
+
+# Fisiere temporare sistem
+.DS_Store
+Thumbs.db
