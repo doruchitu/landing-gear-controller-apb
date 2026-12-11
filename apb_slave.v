@@ -14,8 +14,8 @@ module apb_slave (
     input [15:0]        pwdata_i,
 
     output reg [15:0]   prdata_o,
-    output              pready_o,
-    output              pslverr_o,
+    output reg          pready_o,
+    output reg          pslverr_o,
 
     //semnal de stare de la avion
     input on_ground_i, //1 = avion pe sol, 0 = avio in aer
@@ -61,7 +61,7 @@ wire err_write_to_ro = is_write & ((paddr_i == STATUS_ADDR));
 wire err_write_in_air = is_write & ~on_ground_i;
 
 //semnal pt o scriere valida (in faza de acces fara erori)
-wire valid_write = psel_i && penable_i && pwrite_i && ~plverr_o;
+wire valid_write = psel_i && penable_i && pwrite_i && ~pslverr_o;
 
 //generare semnal de eroare pslverr_o
 always @(posedge clk_i or negedge rst_ni) begin
@@ -120,7 +120,7 @@ always @(posedge clk_i or negedge rst_ni) begin
         prdata_o <= 16'h0000;
     else begin
     //daca perifericul este selectat si directia este de citire (pwrite = 0)
-    if (psel_i && ~penable && ~pwrite_i) begin // numai in al doilea tact al tranzactiei actualizam PRDATA
+    if (psel_i && ~penable_i && ~pwrite_i) begin // numai in al doilea tact al tranzactiei actualizam PRDATA
         case (paddr_i)
             CTL_ADDR: prdata_o = ctl_reg_o;
             MOVE_TIMEOUT_ADDR: prdata_o = move_timeout_reg_o;
