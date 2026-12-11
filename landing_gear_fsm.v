@@ -23,7 +23,7 @@ module landing_gear_fsm (
     output reg          red_light_o,     //ledul rosu zice ca trenul de aterizare este in miscare (adica face manevra de extindere/retragere) sau o eroare
 
     //iesiri catre reg RO din APB 
-    output reg [15:0] status_reg_o,     //reg status (stare FSM, eroare)
+    output reg [15:0] status_reg_o     //reg status (stare FSM, eroare)
 );
 
 `include "landing_gear_params.vh"
@@ -41,15 +41,8 @@ always @(posedge clk_i or negedge rst_ni) begin
         //la reset, sistemul porneste in starea de tren coborat cu toate contoarele pe 0
         current_state <= ST_EXTENDED;
         current_timer <= 16'd0;
-        gear_cycles_reg_o <= 16'd0;
         status_reg_o <= 16'd0;
     end else begin
-        //gestionarea contorului de cicluri de functionare
-        if (ctl_clear_cycles)
-            gear_cycles_reg_o <= 16'd0;
-        else if (current_state == ST_EXPANDING && next_state == ST_EXTENDED)
-            gear_cycles_reg_o <= gear_cycles_reg_o + 1'b1; //incrementare la final de ciclu complet
-
         current_state <= next_state; 
 
         //numara ciclii doar in stari active de miscare (retragere/extindere)

@@ -38,7 +38,9 @@ always @(posedge clk_i or negedge rst_ni) begin
             end else begin 
                 gear_warning_o <= 1'b0; //daca trenul este coborat sau parametrii revin la normal oprim alarma
             end
-        end 
+        end else begin
+            gear_warning_o <= 1'b0; //daca datele de zbor nu sunt valide, alarma este dezactivata
+        end
     end
 end
 
