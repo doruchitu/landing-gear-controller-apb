@@ -27,7 +27,7 @@ module apb_slave (
     output reg [15:0] speed_thr_reg_o, //adresa 0x3 - prag viteza RW
 
     //intrari de la FSM
-    input [15:0] status_reg_i, //adresa 0x4 - starea actuala a FSM
+    input [15:0] status_reg_i //adresa 0x4 - starea actuala a FSM
 );
 
 `include "landing_gear_params.vh" 
