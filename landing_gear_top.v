@@ -64,7 +64,6 @@ apb_slave u_apb_slave (
     .alt_thr_reg_o      (alt_thr_reg_w),
     .speed_thr_reg_o    (speed_thr_reg_w),
     .status_reg_i       (status_reg_w),
-    .gear_cycles_reg_i  (gear_cycles_reg_w),
     .on_ground_i        (on_ground_i)
 );
 
@@ -87,8 +86,7 @@ landing_gear_fsm u_fsm (
     .green_light_o       (green_light_o),
     .red_light_o         (red_light_o),
  
-    .status_reg_o        (status_reg_w),
-    .gear_cycles_reg_o   (gear_cycles_reg_w)
+    .status_reg_o        (status_reg_w)
 );
 
 //instantierea modulului de avertizare
