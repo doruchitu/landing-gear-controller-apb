@@ -134,6 +134,9 @@ module tb_landing_gear;
        apb_write(4'h0, 16'ha000); //scriu 16'hA000(bitul 15 = enable, bitul 13 = mute) asta inseamna ca gear_warning_o trebuie sa devina 0
        #50;
 
+       altitude_i = 16'd150;      // sub CRITICAL_ALT (200 ft) -> gear_warning_o revine pe 1!
+       #50;
+
         //pas 6, simulam defectiunea
        lever_down_i = 1; //pilotul activeaza coborarea trenului, FSM trece in starea ST_EXPANDING
        wheel_up_locked_i = 3'b000; //rotile incep sa coboare dar nu activez wheel_down_locked_i

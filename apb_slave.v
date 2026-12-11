@@ -58,7 +58,7 @@ wire err_invalid_addr = (paddr_i > STATUS_ADDR);
 wire err_write_to_ro = is_write & ((paddr_i == STATUS_ADDR));
 
 //cond de erroare - incearca reconfigurarea in timp ce avionul este in aer
-wire err_write_in_air = is_write & ~on_ground_i;
+wire err_write_in_air = is_write & ~on_ground_i & (paddr_i != CTL_ADDR);
 
 //semnal pt o scriere valida (in faza de acces fara erori)
 wire valid_write = psel_i && penable_i && pwrite_i && ~pslverr_o;
