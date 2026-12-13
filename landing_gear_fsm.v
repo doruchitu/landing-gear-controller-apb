@@ -152,8 +152,20 @@ always @(*) begin
         end
 
         ST_ERROR: begin //eroare
-            fault_o     = 1'b1; //semnal de avarie activ
-            red_light_o = 1'b1; //led rosu activ
+            fault_o     = 1'b1; // semnal de avarie activ
+            red_light_o = 1'b1; // led rosu activ
+            
+            if (ctl_clear_fault) begin
+                if(wheel_down_locked_i == 3'b111)
+                    next_state = ST_EXTENDED; // trenul de aterizare este confirmat ca s-a blocat jos
+                else if (wheel_up_locked_i == 3'b111)
+                    next_state = ST_WITHDRAWN; // trenul de aterizare este confirmat ca s-a blocat sus
+                else if (lever_down_i)
+                    next_state = ST_EXPANDING; // trenul este neblocat jos si avionul este in aer si maneta este in jos => reia extinderea
+                else 
+                    next_state = ST_RETREATING; // trenul este neblocat sus si avionul este in aer si maneta este sus => reia retragerea 
+            end else
+                next_state = ST_ERROR;
         end
     endcase
 end

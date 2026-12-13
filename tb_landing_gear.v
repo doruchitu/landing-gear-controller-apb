@@ -143,8 +143,15 @@ module tb_landing_gear;
        #2200; //asteptam 2200 ns (adica 220 de cicli, pragul default este de 200 cicli deci FSM intra in starea ST_ERROR)
 
         //pas 7, revenire din starea de eroare (clear fault)
-       apb_write(4'h0, 16'hc000); //scriu 16'hC000(adica bitul 15 = enable, bitul 14 = clear fault) si FSM vine in starea ST_EXTENDED
-       #100;
+        // 1. Resetam eroarea cat timp rotile sunt inca neblocate (in aer, maneta jos)
+        // -> FSM-ul trece din ST_ERROR (100) in ST_EXPANDING (011), fault_o cade in 0, red_light_o ramane 1
+       apb_write(4'h0, 16'hc000); //scriu 16'hC000(adica bitul 15 = enable, bitul 14 = clear fault)
+       #40;
+
+        // 2. Senzorii confirma blocarea rotilor jos
+        // -> FSM-ul trece din ST_EXPANDING (011) in ST_EXTENDED (000), red_light_o = 0, green_light_o = 111
+       wheel_down_locked_i = 3'b111;
+       #40;
        $finish; 
     end
 
