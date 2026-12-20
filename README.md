@@ -52,7 +52,7 @@ The testbench (`tb_landing_gear.v`) verifies:
 
 Full technical documentation (architecture, block diagram, register map, FSM diagram, and annotated simulation analysis) is available here:
 
-docs/documentatie_proiect.pdf (in Romanian)
+docs/Documentation_Landing_Gear.pdf (in Romanian)
 
 Tools & Technologies
 HDL: Verilog-2001
