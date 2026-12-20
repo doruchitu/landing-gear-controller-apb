@@ -2,7 +2,7 @@
 
 A modular RTL design and verification project implementing an aircraft **Landing Gear Controller** in Verilog HDL, featuring an **AMBA APB** register interface, a safety-interlocked Finite State Machine (FSM), and a configurable warning subsystem.
 
-Simulated and verified using **ModelSim / QuestaSim**.
+Simulated and verified using **ModelSim**.
 
 ---
 
@@ -55,8 +55,8 @@ Full technical documentation (architecture, block diagram, register map, FSM dia
 docs/Documentation_Landing_Gear.pdf (in Romanian)
 
 Tools & Technologies
-HDL: Verilog-2001
+HDL: Verilog
 
 Bus Protocol: AMBA APB
 
-Simulation: ModelSim / QuestaSim
+Simulation: ModelSim
