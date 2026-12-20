@@ -39,14 +39,6 @@ The testbench (`tb_landing_gear.v`) verifies:
 5. Warning generation (`gear_warning_o`) under configurable altitude/speed thresholds.
 6. Fault scenarios (invalid `flight_data_valid_i`, mid-transition `ENABLE = 0`, stuck wheel sensors) and `CLEAR_FAULT` recovery.
 
-### Simulation Waveforms
-
-**Normal Extend/Retract Cycle**
-![FSM Extend Retract](docs/fsm_extend_retract.png)
-
-**APB Register Write & Fault Recovery**
-![APB and Fault](docs/apb_transaction.png)
-
 ### How to Run (ModelSim / QuestaSim)
 1. Create a new project or open an existing one in ModelSim/QuestaSim.
 2. Add all `.v` and `.vh` files from the repository.
@@ -56,7 +48,8 @@ The testbench (`tb_landing_gear.v`) verifies:
    ```tcl
    run -all
 
-Documentation
+### Documentation
+
 Full technical documentation (architecture, block diagram, register map, FSM diagram, and annotated simulation analysis) is available here:
 
 docs/documentatie_proiect.pdf (in Romanian)
